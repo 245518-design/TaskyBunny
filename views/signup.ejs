@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<h2>Sign up</h2>
+
+<form method="post" action="/signup" class="form">
+  <% if (error) { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+  <label>Full name
+    <input name="fullName" required>
+  </label>
+  <label>Email
+    <input type="email" name="email" required>
+  </label>
+  <label>Password
+    <input type="password" name="password" required>
+  </label>
+  <label>Phone (optional)
+    <input name="phone">
+  </label>
+  <label>Role
+    <select name="role">
+      <option>Student</option>
+      <option>Teacher</option>
+    </select>
+  </label>
+  <button type="submit">Create account</button>
+</form>
+
+<div class="oauth">
+  <p>Or sign up quickly with:</p>
+  <a class="btn oauth-google" href="/auth/google">Sign up with Google</a>
+  <a class="btn oauth-fb" href="/auth/facebook">Sign up with Facebook</a>
+</div>
+
+<p>Already have an account? <a href="/login">Log in</a></p>
+
+<%- include('partials/footer') %>

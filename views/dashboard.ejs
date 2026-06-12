@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+
+<h2>Welcome, <%= user.full_name %></h2>
+<p>Email: <%= user.email %></p>
+<p>Role: <%= user.role %></p>
+
+<form method="post" action="/logout">
+  <button type="submit">Logout</button>
+</form>
+
+<%- include('partials/footer') %>
