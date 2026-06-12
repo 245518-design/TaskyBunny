@@ -29,13 +29,21 @@ router.post('/signup', async (req, res) => {
 
 router.get('/login', (req, res) => {
   if (req.isAuthenticated && req.isAuthenticated()) return res.redirect('/dashboard');
-  res.render('login', { error: null });
+  res.render('login', { error: req.query.error || null });
 });
 
-router.post('/login', passport.authenticate('local', {
-  successRedirect: '/dashboard',
-  failureRedirect: '/login'
-}));
+router.post('/login', (req, res, next) => {
+  passport.authenticate('local', (err, user, info) => {
+    if (err) return next(err);
+    if (!user) {
+      return res.render('login', { error: info?.message || 'Login failed' });
+    }
+    req.logIn(user, err => {
+      if (err) return next(err);
+      return res.redirect('/dashboard');
+    });
+  })(req, res, next);
+});
 
 router.post('/logout', (req, res) => {
   req.logout(() => {

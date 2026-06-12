@@ -9,8 +9,6 @@ const bcrypt = require('bcrypt');
 const db = require('./db');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
-
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
@@ -67,4 +65,4 @@ app.get('/dashboard', (req, res) => {
   res.render('dashboard', { user: req.user });
 });
 
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+module.exports = app;

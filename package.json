@@ -4,8 +4,8 @@
   "description": "Simple job-posting app (Node/Express/EJS/SQLite)",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "NODE_ENV=development nodemon app.js"
+    "start": "node server.js",
+    "dev": "NODE_ENV=development nodemon server.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.0",
@@ -19,6 +19,8 @@
     "sqlite3": "^5.1.4"
   },
   "devDependencies": {
-    "nodemon": "^2.0.22"
+    "jimp": "^1.6.1",
+    "nodemon": "^2.0.22",
+    "sharp": "^0.35.1"
   }
 }
